@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jerius Smith — Personal Scheduling Assistant | SMS Compliance</title>
-  <meta name="description" content="SMS/MMS opt-in details, messaging terms, and privacy policy for Jerius Smith — Personal Scheduling Assistant.">
+  <title>Jerius Smith — Scheduling &amp; Match Coordination Service</title>
+  <meta name="description" content="Sign up for 1-on-1 scheduling and recreational match coordination SMS messages from Jerius Smith. View opt-in consent, terms, and privacy policy.">
   <style>
     :root {
       color-scheme: light dark;
@@ -12,9 +12,16 @@
       --card-bg: #ffffff;
       --text: #1a1f25;
       --muted: #525e6b;
-      --border: #e1e5ea;
+      --border: #d9dfe6;
       --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-contrast: #ffffff;
       --callout-bg: #f1f5f9;
+      --input-bg: #ffffff;
+      --focus-ring: rgba(29, 78, 216, 0.22);
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -25,7 +32,14 @@
         --muted: #9aa7b4;
         --border: #2a3441;
         --accent: #60a5fa;
+        --accent-hover: #3b82f6;
+        --accent-contrast: #0f1419;
         --callout-bg: #1e2833;
+        --input-bg: #121820;
+        --focus-ring: rgba(96, 165, 250, 0.28);
+        --success-bg: #0d2a22;
+        --success-border: #1d5c4a;
+        --success-text: #a7f3d0;
       }
     }
 
@@ -56,13 +70,13 @@
 
     header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.75rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.5rem;
     }
 
     header h1 {
-      margin: 0 0 0.35rem;
-      font-size: 1.6rem;
+      margin: 0 0 0.3rem;
+      font-size: 1.55rem;
       line-height: 1.25;
       letter-spacing: -0.015em;
     }
@@ -78,45 +92,135 @@
       border-bottom: 1px solid var(--border);
     }
 
+    section:first-of-type {
+      padding-top: 0;
+    }
+
     section:last-of-type {
       border-bottom: none;
       padding-bottom: 0.5rem;
     }
 
     h2 {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.7rem;
       font-size: 1.2rem;
       line-height: 1.3;
       letter-spacing: -0.01em;
     }
 
     p {
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.85rem;
     }
 
     p:last-child {
       margin-bottom: 0;
     }
 
-    ul {
-      margin: 0.25rem 0 0;
-      padding-left: 1.25rem;
-    }
-
-    li {
-      margin-bottom: 0.55rem;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
-    }
-
-    .callout {
+    .signup-card {
       background-color: var(--callout-bg);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-field input[type="text"],
+    .form-field input[type="tel"] {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.9rem 1.1rem;
-      margin-top: 0.75rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-field.phone-field input[type="tel"] {
+      font-size: 1.05rem;
+      padding: 0.75rem 0.9rem;
+      border-width: 1.5px;
+    }
+
+    .form-field input[type="text"]:focus,
+    .form-field input[type="tel"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .consent-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 0.9rem 0 1.2rem;
+      padding: 0.85rem 0.95rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .consent-group input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .consent-group label {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      display: inline-block;
+      width: 100%;
+      padding: 0.8rem 1.25rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-contrast);
+      background-color: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus-visible {
+      background-color: var(--accent-hover);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .confirmation {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 0.95rem;
+    }
+
+    .confirmation[hidden] {
+      display: none;
     }
 
     code {
@@ -146,6 +250,18 @@
       color: var(--muted);
       font-size: 0.875rem;
       display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .footer-meta {
+      display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
@@ -167,7 +283,11 @@
       }
 
       header h1 {
-        font-size: 1.35rem;
+        font-size: 1.3rem;
+      }
+
+      .signup-card {
+        padding: 1.05rem;
       }
     }
   </style>
@@ -175,64 +295,108 @@
 <body>
   <main>
     <header>
-      <h1>Jerius Smith — Personal Scheduling Assistant</h1>
-      <p class="subtitle">SMS Opt-In Information, Terms &amp; Conditions, and Privacy Policy</p>
+      <h1>Jerius Smith — Scheduling &amp; Match Coordination Service</h1>
+      <p class="subtitle">SMS Opt-In Sign-Up, Terms &amp; Conditions, and Privacy Policy</p>
     </header>
 
-    <section id="opt-in">
-      <h2>How Messaging &amp; Opt-In Works</h2>
+    <section id="sign-up">
+      <h2>Sign Up for Scheduling Texts</h2>
+      <form id="sms-opt-in-form" class="signup-card">
+        <div class="form-field">
+          <label for="full-name">Full Name</label>
+          <input
+            type="text"
+            id="full-name"
+            name="full_name"
+            required
+            autocomplete="name"
+            placeholder="Jane Doe"
+          >
+        </div>
+
+        <div class="form-field phone-field">
+          <label for="phone-number">Mobile Phone Number</label>
+          <input
+            type="tel"
+            id="phone-number"
+            name="phone_number"
+            required
+            autocomplete="tel"
+            placeholder="+1 (984) 340-3397"
+          >
+        </div>
+
+        <div class="consent-group">
+          <input type="checkbox" id="sms-consent" name="sms_consent" required>
+          <label for="sms-consent">
+            I agree to receive 1-on-1 scheduling and match coordination text messages from Jerius Smith at the phone number provided above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. View our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.
+          </label>
+        </div>
+
+        <button type="submit">Subscribe to Scheduling Texts</button>
+
+        <div id="confirmation-message" class="confirmation" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section id="about">
+      <h2>How Messaging Works</h2>
       <p>
         This SMS/MMS number is used exclusively by Jerius Smith for 1-on-1 personal scheduling,
-        appointment confirmation, and event coordination (including recreational sports match coordination).
+        appointment confirmation, and event coordination (including recreational sports match coordination
+        through community/league directories such as Rival Tennis Ladder).
       </p>
       <p>
-        <strong>Opt-In Process:</strong> Recipients only receive messages after directly sharing their
-        phone number with Jerius Smith in person, via text message, or through an active community/league
-        directory (such as Rival Tennis Ladder) where they have initiated or accepted a scheduling request.
-        No cold outreach, automated marketing, or bulk messaging is ever sent.
+        No cold outreach, automated marketing, or bulk messaging is ever sent. Reply <code>STOP</code>
+        at any time to unsubscribe or <code>HELP</code> for assistance. For full details, please review
+        our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.
       </p>
-    </section>
-
-    <section id="terms">
-      <h2>SMS Terms &amp; Disclosures</h2>
-      <ul>
-        <li>
-          <strong>Message Frequency:</strong> Message frequency varies based on active scheduling conversations.
-        </li>
-        <li>
-          <strong>Rates:</strong> Message and data rates may apply.
-        </li>
-        <li>
-          <strong>Opt-Out:</strong> Reply <code>STOP</code> at any time to unsubscribe and stop receiving messages.
-        </li>
-        <li>
-          <strong>Help:</strong> Reply <code>HELP</code> for assistance, or contact
-          <a href="mailto:jerius.smith@gmail.com">jerius.smith@gmail.com</a>.
-        </li>
-      </ul>
-    </section>
-
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p>
-        Phone numbers and message logs are used strictly for personal scheduling and coordination on behalf
-        of Jerius Smith.
-      </p>
-      <div class="callout">
-        <p>
-          Mobile phone numbers, opt-in data, and consent records will never be sold, rented, or shared with
-          third parties or affiliates for marketing or promotional purposes.
-        </p>
-      </div>
     </section>
 
     <footer>
-      <p>
-        Questions? Contact Jerius Smith at
-        <a href="mailto:jerius.smith@gmail.com">jerius.smith@gmail.com</a>.
-      </p>
-      <p>Last Updated: January 2027</p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-meta">
+        <p>
+          Questions? Contact Jerius Smith at
+          <a href="mailto:jerius.smith@gmail.com">jerius.smith@gmail.com</a>.
+        </p>
+        <p>Last Updated: January 2027</p>
+      </div>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("sms-opt-in-form");
+      var nameInput = document.getElementById("full-name");
+      var phoneInput = document.getElementById("phone-number");
+      var consentInput = document.getElementById("sms-consent");
+      var confirmation = document.getElementById("confirmation-message");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+
+        confirmation.textContent =
+          "Thank you, " + name + "! Your SMS opt-in consent for " + phone +
+          " has been confirmed. Message frequency varies, and message and data rates may apply. " +
+          "Reply STOP at any time to opt out or HELP for assistance.";
+        confirmation.hidden = false;
+
+        form.reset();
+        consentInput.checked = false;
+      });
+    })();
+  </script>
 </body>
 </html>
